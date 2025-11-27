@@ -103,6 +103,11 @@ const onSubmit = () => {
             if (res.data.success == true) {
                 // 提示登录成功
                 showMessage('登录成功')
+                
+                 // 存储 Token 到 Cookie 中
+                let token = res.data.data.token
+                setToken(token)
+
 
                 // 跳转到后台首页
                 router.push('/admin/index')

@@ -34,3 +34,5 @@ coverage
 
 # Vitest
 __screenshots__/
+# Ignore VS Code settings file (optional per project)
+.vscode/settings.json
