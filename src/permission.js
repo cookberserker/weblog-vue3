@@ -1,6 +1,7 @@
 import router from '@/router/index'
 import { getToken } from '@/composables/auth'
-import { showMessage, showPageLoading } from '@/composables/util'
+import { showMessage, showPageLoading,hidePageLoading } from '@/composables/util'
+
 
 
 // 全局路由前置守卫
@@ -29,4 +30,7 @@ router.afterEach((to, from) => {
     //动态设置页面Title
     let title = (to.meta.title ? to.meta.title : '') +' -Weblog'
     document.title = title
+
+    //隐藏页面加载Loading
+    hidePageLoading()
 })
