@@ -35,7 +35,7 @@
                     <el-form-item prop="password">
                         <!-- 密码框组件 -->
                         <el-input size="large" type="password" v-model="form.password" placeholder="请输入密码"
-                            :prefix-icon="Lock" clearable />
+                            :prefix-icon="Lock" clearable show-password/>
                     </el-form-item>
                     <el-form-item>
                         <!-- 登录按钮，宽度设置为 100% -->
@@ -54,7 +54,12 @@ import { login } from '@/api/admin/user'
 import { ref, reactive, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import { showMessage} from '@/composables/util'
-import { setToken } from '@/composables/auth'
+import { setToken } from '@/composables/cookie'
+import { useUserStore } from '@/stores/user'
+
+
+const userStore= useUserStore()
+
 
 // 定义响应式的表单对象
 const form = reactive({
@@ -108,6 +113,10 @@ const onSubmit = () => {
                 // 存储 Token 到 Cookie 中
                 let token = res.data.token
                 setToken(token)
+
+                //获取用户信息，并存储到全局状态中
+                userStore.setUserInfo()
+                
 
                 // 跳转到后台首页
                 router.push('/admin/index')
